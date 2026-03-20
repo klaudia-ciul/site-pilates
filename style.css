@@ -10,7 +10,6 @@ body {
     color: #444;
 }
 
-/* HEADER */
 header {
     background: linear-gradient(135deg, #ff9fb2, #ffc3a0);
     padding: 40px;
@@ -24,7 +23,6 @@ header h1 {
     color: white;
 }
 
-/* NAV MOBILE */
 nav {
     display: flex;
     flex-direction: column;
@@ -47,12 +45,10 @@ nav a:hover {
     transform: scale(1.05);
 }
 
-/* MAIN */
 main {
     padding: 20px;
 }
 
-/* SECTION */
 section {
     margin: 30px auto;
     padding: 25px;
@@ -68,19 +64,16 @@ section:hover {
     transform: translateY(-5px);
 }
 
-/* TITRES */
 h2 {
     color: #ff6f91;
     margin-bottom: 15px;
 }
 
-/* TEXTE */
 p {
     margin-top: 10px;
     font-size: 17px;
 }
 
-/* IMAGES */
 img {
     width: 100%;
     max-width: 450px;
@@ -95,14 +88,12 @@ img:hover {
     transform: scale(1.05);
 }
 
-/* GALERIE FLEX */
 .galerie {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* FORMULAIRE */
 .formulaire {
     display: flex;
     flex-direction: column;
@@ -141,7 +132,6 @@ button:hover {
     transform: scale(1.05);
 }
 
-/* FOOTER */
 footer {
     text-align: center;
     padding: 20px;
@@ -150,9 +140,22 @@ footer {
     border-radius: 20px 20px 0 0;
 }
 
-/* TABLETTE */
-@media(min-width:768px){
+video {
+    display: block;
+    margin: 20px auto;
+    width: 80%;         
+    max-width: 400px;   
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
 
+video:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+@media(min-width:768px){
     nav {
         flex-direction: row;
         justify-content: center;
@@ -174,7 +177,6 @@ footer {
     }
 }
 
-/* PC */
 @media(min-width:1024px){
     main {
         grid-template-columns: 1fr 1fr 1fr;
