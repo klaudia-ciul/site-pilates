@@ -1,171 +1,100 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <title>Jeu Questions - Mon Pilates</title>
+
 <style>
 body {
-    font-family: "Helvetica Neue", Arial, sans-serif;
-    background: linear-gradient(to bottom, #fff7f9, #fdf6f0);
-    color: #444;
-    padding: 20px;
-}
-h1 {
-    color: #ff6f91;
+    font-family: Arial;
     text-align: center;
-    margin-bottom: 30px;
+    background: #fff7f9;
 }
 
-section {
-    background: white;
-    border-radius: 20px;
-    padding: 20px;
-    margin: 20px auto;
-    max-width: 600px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-section:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+.question {
+    display: none;
+    margin-top: 50px;
 }
 
-
-h2 {
-    color: #ff6f91;
-    margin-bottom: 15px;
+.active {
+    display: block;
 }
-
-
-p {
-    margin-top: 10px;
-    font-size: 17px;
-    font-weight: bold;
-    min-height: 24px;
-    transition: color 0.3s;
-}
-
 
 button {
-    padding: 12px 25px;
-    margin: 5px;
-    border-radius: 12px;
-    border: none;
-    font-weight: bold;
+    padding: 10px 20px;
+    margin: 10px;
     cursor: pointer;
-    color: white;
-    transition: transform 0.2s, background 0.3s;
-}
-button.yes {
-    background: #6bcfb8;
-}
-button.no {
-    background: #ff6f91;
-}
-button:hover {
-    transform: scale(1.05);
 }
 
-
-button.delete {
-    background: #aaa;
-    color: white;
-}
-
-#points {
-    font-weight: bold;
-    text-align: center;
-    margin-top: 20px;
-    font-size: 22px;
-    color: #ff6f91;
-}
-
-
-.show {
-    animation: fadeIn 0.5s forwards;
-}
-@keyframes fadeIn {
-    from {opacity: 0; transform: translateY(20px);}
-    to {opacity: 1; transform: translateY(0);}
+#accueil {
+    margin-top: 30px;
+    display: none;
 }
 </style>
+
 </head>
+
 <body>
 
-<h1>Jeu Questions - Mon Pilates</h1>
+<h1>Jeu Questions</h1>
 
-<section id="question1">
-<h2>1. Aimez-vous le Pilates ?</h2>
-<button class="yes" onclick="repondre('q1','oui')">Oui</button>
-<button class="no" onclick="repondre('q1','non')">Non</button>
-<p id="result1"></p>
-<button class="delete" onclick="supprimer('q1')">Supprimer réponse</button>
-</section>
 
-<section id="question2">
-<h2>2. Faites-vous du sport régulièrement ?</h2>
-<button class="yes" onclick="repondre('q2','oui')">Oui</button>
-<button class="no" onclick="repondre('q2','non')">Non</button>
-<p id="result2"></p>
-<button class="delete" onclick="supprimer('q2')">Supprimer réponse</button>
-</section>
 
-<section id="question3">
-<h2>3. Voulez-vous recevoir notre newsletter ?</h2>
-<button class="yes" onclick="repondre('q3','oui')">Oui</button>
-<button class="no" onclick="repondre('q3','non')">Non</button>
-<p id="result3"></p>
-<button class="delete" onclick="supprimer('q3')">Supprimer réponse</button>
-</section>
+<div id="q1" class="question active">
+    <h2>Aimez-vous le Pilates ?</h2>
+    <button onclick="repondre(1, true)">Oui</button>
+    <button onclick="repondre(1, false)">Non</button>
+    <p id="rep1"></p>
+</div>
 
-<div id="points">Points : 0</div>
+<div id="q2" class="question">
+    <h2>Faites-vous du sport régulièrement ?</h2>
+    <button onclick="repondre(2, true)">Oui</button>
+    <button onclick="repondre(2, false)">Non</button>
+    <p id="rep2"></p>
+</div>
+
+<div id="q3" class="question">
+    <h2>Voulez-vous recevoir notre newsletter ?</h2>
+    <button onclick="repondre(3, true)">Oui</button>
+    <button onclick="repondre(3, false)">Non</button>
+    <p id="rep3"></p>
+</div>
+
+
+<button id="suivant" onclick="suivant()" style="display:none;">Question suivante</button>
+
+<button id="accueil" onclick="window.location.href='index.html'" style="display:none;">Accueil</button>
 
 <script>
 
-function repondre(question, reponse) {
-    localStorage.setItem(question, reponse);
-    let texte = "";
-    let color = "";
-    if(reponse === 'oui') {
-        texte = "Bravo, vous avez choisi Oui ! +1 point";
-        color = "#6bcfb8";
+let current = 1;
+
+function repondre(num, oui) {
+    let texte = oui ? "Bonne réponse !" : "Mauvaise réponse !";
+    document.getElementById("rep"+num).textContent = texte;
+
+    
+    let parent = document.getElementById("q"+num);
+    let buttons = parent.querySelectorAll("button");
+    buttons.forEach(btn => btn.style.display = "none");
+
+    
+    if(num < 3){
+        document.getElementById("suivant").style.display = "inline";
     } else {
-        texte = "Vous avez choisi Non. +0 point";
-        color = "#ff6f91";
-    }
-    let result = document.getElementById("result"+question.slice(-1));
-    result.textContent = texte;
-    result.style.color = color;
-    result.classList.add("show");
-    calculerPoints();
-}
-
-
-function supprimer(question) {
-    localStorage.removeItem(question);
-    let result = document.getElementById("result"+question.slice(-1));
-    result.textContent = "";
-    result.classList.remove("show");
-    calculerPoints();
-}
-
-
-function calculerPoints() {
-    let pts = 0;
-    for(let i=1;i<=3;i++){
-        let rep = localStorage.getItem('q'+i);
-        if(rep === 'oui') pts++;
-    }
-    document.getElementById('points').textContent = "Points : "+pts;
-}
-
-
-window.onload = () => {
-    for(let i=1;i<=3;i++){
-        let rep = localStorage.getItem('q'+i);
-        if(rep) repondre('q'+i, rep);
+        document.getElementById("accueil").style.display = "inline";
     }
 }
+function suivant(){
+    document.getElementById("q"+current).classList.remove("active");
+    current++;
+    document.getElementById("q"+current).classList.add("active");
+
+    document.getElementById("suivant").style.display = "none";
+}
+
 </script>
 
 </body>
