@@ -5,6 +5,29 @@
 <meta charset="UTF-8">
 <title>Formulaire - Mon Pilates</title>
 <link rel="stylesheet" href="style.css">
+
+<script>
+function afficherFrequence() {
+    const oui = document.getElementById("oui");
+    const bloc = document.getElementById("frequenceBloc");
+
+    if (oui.checked) {
+        bloc.style.display = "block";
+    } else {
+        bloc.style.display = "none";
+    }
+}
+
+function verifierCategories() {
+    const cases = document.querySelectorAll("input[name='categories[]']:checked");
+    if (cases.length === 0) {
+        alert("Veuillez choisir au moins une catégorie.");
+        return false;
+    }
+    return true;
+}
+</script>
+
 </head>
 
 <body>
@@ -28,7 +51,7 @@
 
 <div class="formulaire-left">
 
-<h2>Inscription aux cours</h2>
+<h2>Formulaire de contact</h2>
 
 <p>
 Remplissez ce formulaire pour recevoir des informations
@@ -39,25 +62,38 @@ sur nos cours de Pilates.
 
 <div class="formulaire-right">
 
-<form>
+<form action="formulaire-resultat.php" method="GET" onsubmit="return verifierCategories()">
 
 <label for="pseudo">Pseudo</label>
-<input type="text" id="pseudo" name="pseudo" placeholder="Votre pseudo" required>
+<input type="text" id="pseudo" name="pseudo" required>
 
 <label for="email">Email</label>
-<input type="email" id="email" name="email" placeholder="Votre email" required>
+<input type="email" id="email" name="email" required>
 
-<label for="newsletter">Newsletter</label>
-<select id="newsletter" name="newsletter">
-<option value="oui">Oui</option>
-<option value="non">Non</option>
-</select>
+<p>Catégories qui vous intéressent :</p>
 
+<input type="checkbox" name="categories[]" value="bienfaits" required> Bienfaits<br>
+<input type="checkbox" name="categories[]" value="exercices"> Exercices<br>
+<input type="checkbox" name="categories[]" value="nutrition"> Nutrition<br>
+
+<p>Recevoir la newsletter ?</p>
+
+<input type="radio" name="newsletter" value="oui" id="oui" onchange="afficherFrequence()">
+<label for="oui">Oui</label>
+
+<input type="radio" name="newsletter" value="non" id="non" checked onchange="afficherFrequence()">
+<label for="non">Non</label>
+
+<div id="frequenceBloc" style="display:none;">
 <label for="frequence">Fréquence</label>
 <select id="frequence" name="frequence">
+<option value="quotidien">Quotidien</option>
 <option value="hebdomadaire">Hebdomadaire</option>
 <option value="mensuelle">Mensuelle</option>
 </select>
+</div>
+
+<br><br>
 
 <button type="submit">Envoyer</button>
 
@@ -71,6 +107,7 @@ sur nos cours de Pilates.
 
 <footer>
 <p>© 2026 Mon Pilates</p>
+<a href="formulaire.html">Contact</a>
 </footer>
 
 </body>
