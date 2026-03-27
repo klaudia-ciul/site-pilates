@@ -1,10 +1,8 @@
 <!DOCTYPE html>
-
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <title>Jeu Questions - Mon Pilates</title>
-
 <style>
 body {
     font-family: Arial;
@@ -14,7 +12,7 @@ body {
 
 .question {
     display: none;
-    margin-top: 50px;
+    margin-top: 40px;
 }
 
 .active {
@@ -27,74 +25,119 @@ button {
     cursor: pointer;
 }
 
-#accueil {
-    margin-top: 30px;
-    display: none;
+#points {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+#resultat {
+    margin-top: 40px;
 }
 </style>
-
 </head>
 
 <body>
 
-<h1>Jeu Questions</h1>
+<h1>Jeu Questions - Mon Pilates</h1>
 
-
+<div id="points">Points : 0</div>
 
 <div id="q1" class="question active">
     <h2>Aimez-vous le Pilates ?</h2>
-    <button onclick="repondre(1, true)">Oui</button>
-    <button onclick="repondre(1, false)">Non</button>
+    <button onclick="repondre(1, 1)">Oui</button>
+    <button onclick="repondre(1, 0)">Non</button>
     <p id="rep1"></p>
 </div>
 
 <div id="q2" class="question">
     <h2>Faites-vous du sport régulièrement ?</h2>
-    <button onclick="repondre(2, true)">Oui</button>
-    <button onclick="repondre(2, false)">Non</button>
+    <button onclick="repondre(2, 1)">Oui</button>
+    <button onclick="repondre(2, 0)">Non</button>
     <p id="rep2"></p>
 </div>
 
 <div id="q3" class="question">
     <h2>Voulez-vous recevoir notre newsletter ?</h2>
-    <button onclick="repondre(3, true)">Oui</button>
-    <button onclick="repondre(3, false)">Non</button>
+    <button onclick="repondre(3, 1)">Oui</button>
+    <button onclick="repondre(3, 0)">Non</button>
     <p id="rep3"></p>
 </div>
 
-
-<button id="suivant" onclick="suivant()" style="display:none;">Question suivante</button>
-
-<button id="accueil" onclick="window.location.href='index.html'" style="display:none;">Accueil</button>
+<div id="resultat" class="question">
+    <h2 id="scoreFinal">Résultat final</h2>
+    <p id="messageFinal"></p>
+    <button onclick="resetQuiz()">Effacer les réponses</button>
+    <button onclick="window.location.href='index.html'">Accueil</button>
+</div>
 
 <script>
-
 let current = 1;
 
-function repondre(num, oui) {
-    let texte = oui ? "Bonne réponse !" : "Mauvaise réponse !";
-    document.getElementById("rep"+num).textContent = texte;
-
-    
-    let parent = document.getElementById("q"+num);
-    let buttons = parent.querySelectorAll("button");
-    buttons.forEach(btn => btn.style.display = "none");
-
-    
-    if(num < 3){
-        document.getElementById("suivant").style.display = "inline";
-    } else {
-        document.getElementById("accueil").style.display = "inline";
-    }
+function updatePoints() {
+    let pts = parseInt(localStorage.getItem("points")) || 0;
+    document.getElementById("points").textContent = "Points : " + pts;
 }
-function suivant(){
+
+function repondre(num, point) {
+    if(localStorage.getItem("q"+num)) {
+        suivant();
+        return;
+    }
+
+    localStorage.setItem("q"+num, point);
+
+    let pts = parseInt(localStorage.getItem("points")) || 0;
+    pts += point;
+    localStorage.setItem("points", pts);
+
+    document.getElementById("rep"+num).textContent = point ? "Bonne réponse !" : "Mauvaise réponse !";
+
+    let parent = document.getElementById("q"+num);
+    parent.querySelectorAll("button").forEach(b => b.disabled = true);
+
+    updatePoints();
+
+    setTimeout(suivant, 1000);
+}
+
+function suivant() {
     document.getElementById("q"+current).classList.remove("active");
     current++;
-    document.getElementById("q"+current).classList.add("active");
-
-    document.getElementById("suivant").style.display = "none";
+    if(current <= 3) {
+        document.getElementById("q"+current).classList.add("active");
+    } else {
+        afficherResultat();
+    }
 }
 
+function afficherResultat() {
+    document.getElementById("resultat").classList.add("active");
+
+    let pts = parseInt(localStorage.getItem("points")) || 0;
+    document.getElementById("scoreFinal").textContent = "Résultat final : " + pts + " / 3";
+
+    let message = "";
+    if(pts === 3){
+        message = "🎉 Félicitations ! Vous avez réussi le quiz avec succès !";
+    } else if(pts === 2){
+        message = "Très bien ! Vous avez obtenu 2 points sur 3.";
+    } else if(pts === 1){
+        message = "Pas mal ! Vous avez obtenu 1 point sur 3.";
+    } else {
+        message = "Réessayez ! Vous n'avez obtenu aucun point.";
+    }
+
+    document.getElementById("messageFinal").textContent = message;
+}
+
+function resetQuiz() {
+    localStorage.clear();
+    location.reload();
+}
+
+window.onload = () => {
+    updatePoints();
+}
 </script>
 
 </body>
