@@ -25,7 +25,7 @@ if($_GET["newsletter"] == "oui") {
     echo "<p>Fréquence : " . $_GET["frequence"] . "</p>";
 }
 
-// Liens vers pages
+
 echo "<h2>Liens utiles :</h2>";
 
 foreach($_GET["categories"] as $cat) {
