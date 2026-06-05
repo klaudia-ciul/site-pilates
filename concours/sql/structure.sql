@@ -64,3 +64,9 @@ INSERT INTO partie (pseudo, score) VALUES
 ('SARAH', 8),
 ('ADELE', 7),
 ('ADELE', 10);
+
+
+SELECT pseudo, score 
+FROM partie 
+ORDER BY score DESC 
+LIMIT 5;
