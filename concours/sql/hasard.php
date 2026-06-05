@@ -22,6 +22,16 @@ try {
     
     <?php if ($question) : ?>
         <p><?php echo $question['texte_question']; ?></p>
+
+        <form action="hasard.php" method="post">
+            
+            <input type="hidden" name="id_question" value="<?php echo $question['id']; ?>">
+
+            <button type="submit" name="choix" value="Oui">Oui</button>
+            <button type="submit" name="choix" value="Non">Non</button>
+
+        </form>
+
     <?php else : ?>
         <p>Aucune question n'a ete trouvee dans la base de donnees.</p>
     <?php endif; ?>
