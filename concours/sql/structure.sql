@@ -43,3 +43,11 @@ INSERT INTO joueur (pseudo, code) VALUES
 ('CHAYMAE', 'K4L5M6'),
 ('SARAH', 'P1Q2R3'),
 ('ADELE', 'F5G6H7');
+
+CREATE TABLE partie (
+    id INT AUTO_INCREMENT,
+    pseudo VARCHAR(50) NOT NULL,
+    score INT NOT NULL,
+    PRIMARY KEY (id),
+    FOREIGN KEY (pseudo) REFERENCES joueur(pseudo)
+);
