@@ -9,3 +9,9 @@
     <p>Cette page va nous permettre de gérer les questions du quiz Pilates.</p>
 </body>
 </html>
+
+<?php 
+require_once 'outils.php';
+$pdo = connexionBdd();
+
+?>

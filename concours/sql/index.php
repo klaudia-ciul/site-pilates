@@ -9,3 +9,9 @@
     <p>Bienvenue ! Venez tester vos connaissances sur le Pilates et tentez d'obtenir le meilleur score !</p>
 </body>
 </html>
+
+<?php 
+require_once 'outils.php';
+$pdo = connexionBdd();
+
+?>
