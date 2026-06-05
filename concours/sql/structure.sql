@@ -29,3 +29,17 @@ SELECT *, RAND() AS hasard
 FROM question 
 ORDER BY hasard ASC 
 LIMIT 1;
+
+
+CREATE TABLE joueur (
+    pseudo VARCHAR(50) NOT NULL,
+    code CHAR(6) NOT NULL,
+    PRIMARY KEY (pseudo)
+);
+
+INSERT INTO joueur (pseudo, code) VALUES 
+('KLAUDIA', 'A1B2C3'),
+('SOUAD', 'X7Y8Z9'),
+('CHAYMAE', 'K4L5M6'),
+('SARAH', 'P1Q2R3'),
+('ADELE', 'F5G6H7');
