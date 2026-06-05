@@ -23,7 +23,7 @@ try {
     <?php if ($question) : ?>
         <p><?php echo $question['texte_question']; ?></p>
 
-        <form action="hasard.php" method="post">
+        <form action="hasard-resultat.php" method="post">
             
             <input type="hidden" name="id_question" value="<?php echo $question['id']; ?>">
 
