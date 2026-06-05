@@ -21,3 +21,11 @@ INSERT INTO question (texte_question, reponse, points) VALUES
 CREATE USER 'user_pilates'@'localhost' IDENTIFIED BY 'PilatesSecurite2026!';
 GRANT ALL PRIVILEGES ON concours_db.* TO 'user_pilates'@'localhost';
 SHOW GRANTS FOR 'user_pilates'@'localhost';
+
+
+SELECT RAND();
+
+SELECT *, RAND() AS hasard 
+FROM question 
+ORDER BY hasard ASC 
+LIMIT 1;
