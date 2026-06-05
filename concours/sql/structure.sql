@@ -51,3 +51,16 @@ CREATE TABLE partie (
     PRIMARY KEY (id),
     FOREIGN KEY (pseudo) REFERENCES joueur(pseudo)
 );
+
+
+INSERT INTO partie (pseudo, score) VALUES 
+('KLAUDIA', 8),
+('KLAUDIA', 5),
+('SOUAD', 10),
+('CHAYMAE', 7),
+('CHAYMAE', 9),
+('CHAYMAE', 6),
+('SARAH', 4),
+('SARAH', 8),
+('ADELE', 7),
+('ADELE', 10);
