@@ -5,3 +5,15 @@ CREATE TABLE question (
     reponse VARCHAR(3) NOT NULL,
     points INT NOT NULL
 );
+
+INSERT INTO question (texte_question, reponse, points) VALUES
+('Le Pilates a-t-il été inventé par un homme nommé Joseph Pilates ?', 'Oui', 10),
+('Le Pilates est-il une activité uniquement réservée aux femmes ?', 'Non', 15),
+('La respiration costale latérale est-elle utilisée en Pilates ?', 'Oui', 40),
+('Le Pilates se pratique-t-il uniquement sur un tapis au sol ?', 'Non', 50),
+('Le "Centrage" fait-il partie des principes du Pilates ?', 'Oui', 30),
+('Le Pilates est-il un sport de saut à haute intensité cardiaque ?', 'Non', 20),
+('L''exercice du "Hundred" consiste-t-il à faire 100 battements de bras ?', 'Oui', 60),
+('Le Pilates vise-t-il principalement à renforcer les muscles profonds ?', 'Oui', 25),
+('Le créateur de la méthode est-il d''origine espagnole ?', 'Non', 70),
+('Peut-on utiliser des accessoires comme un ballon ou un élastique en Pilates ?', 'Oui', 15);
