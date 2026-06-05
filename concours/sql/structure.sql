@@ -17,3 +17,7 @@ INSERT INTO question (texte_question, reponse, points) VALUES
 ('Le Pilates vise-t-il principalement à renforcer les muscles profonds ?', 'Oui', 25),
 ('Le créateur de la méthode est-il d''origine espagnole ?', 'Non', 70),
 ('Peut-on utiliser des accessoires comme un ballon ou un élastique en Pilates ?', 'Oui', 15);
+
+CREATE USER 'user_pilates'@'localhost' IDENTIFIED BY 'PilatesSecurite2026!';
+GRANT ALL PRIVILEGES ON concours_db.* TO 'user_pilates'@'localhost';
+SHOW GRANTS FOR 'user_pilates'@'localhost';
